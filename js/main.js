@@ -208,7 +208,9 @@
 
   // ---------- WebGL ----------
   const canvas = document.getElementById('stage');
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
+  // URL に ?capture を付けると、画面を画像として書き出せるよう描画結果を保持する
+  const keepBuffer = new URLSearchParams(location.search).has('capture');
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true, preserveDrawingBuffer: keepBuffer });
   if (!gl) { alert('WebGL が使えないブラウザです'); return; }
 
   const VS = `
@@ -582,8 +584,8 @@
 
   // ---------- メインループ ----------
   let last = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // 1コマ分の更新と描画（dt 秒進める）
+  function tick(dt) {
     S.t += dt;
     updateRoot(dt);
     const a = autoParams(dt);
@@ -593,7 +595,10 @@
       else P[d.id] = a[d.id] !== undefined ? a[d.id] : d.def;
     }
     draw();
-    syncSliders();
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!ui.paused) { tick(dt); syncSliders(); }
     requestAnimationFrame(frame);
   }
 
@@ -770,5 +775,6 @@
     }
   })();
 
-  window.__live2dLike = { P, S, model, parts, ui, cam };
+  // デバッグ・画像書き出し用（ui.paused = true にして tick(dt) を呼ぶと、1コマずつ進めて描画できる）
+  window.__live2dLike = { P, S, model, parts, ui, cam, tick, react };
 })();
