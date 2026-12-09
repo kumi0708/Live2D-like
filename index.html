@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live2D風 キャラクタービューア</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view">
+    <canvas id="stage"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="loading">読み込み中…</div>
+    <div id="hint">マウスで視線追従 ／ クリックでリアクション ／ ドラッグで揺らす</div>
+    <button id="b-panel" title="パネルの表示切替">☰</button>
+  </main>
+
+  <aside id="panel">
+    <h1>Live2D風ビューア</h1>
+
+    <section>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-auto"> 自動アニメーション</label>
+        <label><input type="checkbox" id="t-follow"> マウス追従</label>
+        <label><input type="checkbox" id="t-talk"> おしゃべり</label>
+        <label><input type="checkbox" id="t-mesh"> メッシュ表示</label>
+      </div>
+      <div class="buttons">
+        <button id="b-react">リアクション</button>
+        <button id="b-unpin">全て自動に戻す</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>パラメータ</h2>
+      <p class="note">スライダーを動かすとその値で固定（ピンク表示）。ダブルクリックで自動に戻ります。</p>
+      <div id="params"></div>
+    </section>
+
+    <section>
+      <h2>パーツ配置の編集</h2>
+      <label class="toggle-edit"><input type="checkbox" id="t-edit"> 配置編集モード</label>
+      <label class="toggle-edit"><input type="checkbox" id="t-ref"> 見本（all.png）を重ねる</label>
+      <label class="param"><span class="pname">見本の濃さ</span><input type="range" id="f-refop" min="0" max="1" step="0.05" value="0.5"><span></span></label>
+      <div class="edit-box">
+        <p class="note">キャンバス上でパーツをクリックして選択 → ドラッグで移動、ホイールで拡大縮小、Shift＋ホイールで回転。変更は自動保存されます。</p>
+        <div class="grid">
+          <span>パーツ</span><select id="f-layer"></select>
+          <span>倍率</span><input id="f-s" type="number" step="0.01">
+          <span>回転</span><input id="f-r" type="number" step="0.5">
+          <span>X</span><input id="f-px" type="number" step="1">
+          <span>Y</span><input id="f-py" type="number" step="1">
+        </div>
+        <div class="buttons">
+          <button id="b-export">JSON書き出し</button>
+          <button id="b-import">JSON読み込み</button>
+          <button id="b-fit">表示を合わせる</button>
+          <button id="b-reset" class="danger">初期配置に戻す</button>
+        </div>
+        <input type="file" id="f-file" accept="application/json" hidden>
+      </div>
+    </section>
+  </aside>
+
+  <script src="js/model.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
