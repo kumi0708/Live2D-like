@@ -168,3 +168,4 @@ WebGL では、別のオリジン（出どころ）の画像をそのままテ�
 - [WebGL のクロスドメイン画像について（Chromium Blog, 2011）](https://blog.chromium.org/2011/07/using-cross-domain-images-in-webgl-and.html)
 - [Cross-domain WebGL textures disabled in Firefox 5（Mozilla Hacks, 2011）](https://hacks.mozilla.org/2011/06/cross-domain-webgl-textures-disabled-in-firefox-5/)
 - 参考にした投稿：https://x.com/de_nier_ai/status/2130450398960091426
+- 互換プレイヤー：[LivLiv Player](https://github.com/livliv-dev/player)（Apache-2.0・WebGL2）の [ブラウザインポーター](https://livliv-dev.github.io/player/example/import.html) は `js/model.js`（`crop`・アフィン配置）と `img/*.png` をそのまま読み込んで再生できます（`@livliv-dev/player/import`）。

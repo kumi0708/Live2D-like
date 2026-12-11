@@ -168,3 +168,4 @@ WebGL does not let a page use images from another origin as textures directly. T
 - [Cross-domain images in WebGL (Chromium Blog, 2011)](https://blog.chromium.org/2011/07/using-cross-domain-images-in-webgl-and.html)
 - [Cross-domain WebGL textures disabled in Firefox 5 (Mozilla Hacks, 2011)](https://hacks.mozilla.org/2011/06/cross-domain-webgl-textures-disabled-in-firefox-5/)
 - Post that inspired this: https://x.com/de_nier_ai/status/2130450398960091426
+- Compatible player: [LivLiv Player](https://github.com/livliv-dev/player) (Apache-2.0, WebGL2) supports loading `js/model.js` (`crop` and affine layout) with `img/*.png` directly in its [browser importer](https://livliv-dev.github.io/player/example/import.html) (`@livliv-dev/player/import`).
